@@ -12,7 +12,7 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
-- Built against `@fleetless/contracts` 19.1.0-next.4. Its major, 19.0.0, changed only the billing wire (`method` on a payment-method change, `pays_invoice` on its options), which the SDK neither sends nor exports; nothing here changes for a caller.
+- Built against `@fleetless/contracts` 19.3.0. Its major, 19.0.0, changed only the billing wire (`method` on a payment-method change, `pays_invoice` on its options), which the SDK neither sends nor exports; nothing here changes for a caller.
 
 ## [5.2.1] — 2026-11-26
 
