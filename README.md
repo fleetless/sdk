@@ -5,7 +5,7 @@
 [![license MIT](https://img.shields.io/npm/l/@fleetless/sdk)](LICENSE)
 [![node >=20](https://img.shields.io/node/v/@fleetless/sdk)](https://nodejs.org)
 
-**Your robot, as an API. This is the client.**
+**Your robot as an API, and the client that calls it.**
 
 [Fleetless](https://fleetless.dev) turns a ROS 2 robot into a hosted REST and
 realtime API. The robot runs the Fleetless Bridge, and in the
@@ -15,34 +15,33 @@ stable slug and behind a role. Your app talks to those slugs over HTTPS and
 never learns a ROS name, a topic type or a message definition.
 
 This package is the official TypeScript client for that API. It handles the
-sessions, the reconnects, the subscriptions and the errors, so your code can
-get on with the part that is actually about your robot. Framework-agnostic,
-ESM and CJS, types included.
+sessions, the reconnects, the subscriptions and the errors, so your code only
+has to deal with your robot. It works with any framework and ships ESM, CJS
+and types.
 
 Fleetless is in open beta: sign up at <https://console.fleetless.dev/signup>.
 
 ## ✨ What you can do with it
 
-- **Find your robots** and read what your role lets you do on each — slugs,
-  units, parameter schemas — before you draw a screen.
-- **Read datapoints** once, subscribe to them live over one reconnecting
+- Find your robots and read what your role lets you do on each (slugs,
+  units, parameter schemas) before you draw a screen.
+- Read datapoints once, subscribe to them live over one reconnecting
   WebSocket, or query their recorded history.
-- **Run actions and call services** by slug, with feedback, progress and
+- Run actions and call services by slug, with feedback, progress and
   results as they arrive. A result over 1.5 MiB as JSON is more than the
   robot sends: the job keeps its state, `result` is `null` and
   `job.result_omitted` says how large it was.
-- **Publish messages** to a topic, behind a failsafe the robot enforces
+- Publish messages to a topic, behind a failsafe the robot enforces
   itself the moment your app goes quiet.
-- **Show cameras**: a snapshot that is always there, or live video over
+- Show cameras: a snapshot that is always there, or live video over
   WebRTC that starts with the first viewer and stops with the last.
-- **Follow jobs**, sync assets, and render the robot's URDF with its meshes.
-- **Keep your app's own data** in collections a developer defines in the
+- Follow jobs, sync assets, and render the robot's URDF with its meshes.
+- Keep your app's own data in collections a developer defines in the
   console: records you list, search, write and follow live, under the same
   roles as everything else.
-- **Sign your users in** — registration, verification, invitations, password
-  reset, single sign-on and MCP consent — from screens that are entirely
-  yours. Fleetless renders no page for an app user.
-- **Branch on errors** instead of parsing them: every refusal is a
+- Sign your users in from screens that are entirely yours: registration,
+  verification, invitations, password reset, single sign-on and MCP consent. Fleetless renders no page for an app user.
+- Branch on errors instead of parsing them: every refusal is a
   `FleetlessError` with a stable `code`.
 
 ## 🚀 Getting started
@@ -55,9 +54,9 @@ That installs `latest`, the version the Fleetless cloud runs in production. A
 newer release may already be on npm under the dist-tag `staging` while it is
 being tested; `next` carries pre-releases.
 
-You need an app identifier and an **app user** of that app, both created in
-the console. A console login is a Fleetless user, a different identity space,
-and will not sign in here.
+You need an app identifier and an app user of that app, both created in
+the console. A console login is a Fleetless user, from a different identity
+space, and will not sign in here.
 
 ```ts checked
 import { createClient } from '@fleetless/sdk'
@@ -107,7 +106,7 @@ const { password, emailCode, twoFactor } = await client.auth.signInMethods()
 
 ## 🗂️ Collections
 
-Besides what the robot exposes, an app has data of its own: **collections** a
+Besides what the robot exposes, an app has data of its own: collections a
 developer defines in the console, such as a logbook per robot, a list of
 components with their locations, or one settings record per robot. Each has
 typed fields and says which roles may read, create, update and delete. The
@@ -155,37 +154,37 @@ their own codes too: `required_missing`, `reference_invalid` and
 
 ## 📚 Documentation
 
-Everything past this point lives at **[docs.fleetless.dev](https://docs.fleetless.dev)**.
+Everything past this point lives at [docs.fleetless.dev](https://docs.fleetless.dev).
 
-- **[SDK reference](https://docs.fleetless.dev/reference/sdk/)** — every
+- [SDK reference](https://docs.fleetless.dev/reference/sdk/): every
   method, every option, and what each one deliberately does not do.
-- **[Getting started](https://docs.fleetless.dev/getting-started/)** — from a
+- [Getting started](https://docs.fleetless.dev/getting-started/): from a
   robot that has never connected to a value in your app.
-- **[App Starter](https://docs.fleetless.dev/recipes/app-starter/)** — every
+- [App Starter](https://docs.fleetless.dev/recipes/app-starter/): every
   sign-in screen, already built, on this SDK.
-- **[Manage users and roles](https://docs.fleetless.dev/concepts/manage-users-and-roles/)** —
+- [Manage users and roles](https://docs.fleetless.dev/concepts/manage-users-and-roles/):
   the two identity spaces, and what a refusal licenses your UI to claim.
-- **[REST and realtime API](https://docs.fleetless.dev/reference/api/)** —
+- [REST and realtime API](https://docs.fleetless.dev/reference/api/):
   the wire underneath this package.
-- **[CHANGELOG.md](CHANGELOG.md)** — what changed in each version.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 
 Questions, bug reports and feature requests: hello@fleetless.dev.
 
 ## 🔒 Reporting a security issue
 
 Email **security@fleetless.dev** rather than opening a public issue.
-[SECURITY.md](SECURITY.md) says what is in scope for this package — tokens,
-the PKCE verifier, the `state` value — and what belongs to the platform.
+[SECURITY.md](SECURITY.md) says what is in scope for this package (tokens,
+the PKCE verifier, the `state` value) and what belongs to the platform.
 
 ## 🤝 Contributing
 
-The public repository is not open yet. Until it is, send patches and questions
-to <hello@fleetless.dev>, after reading [CONTRIBUTING.md](CONTRIBUTING.md) for
-the setup, the checks and the Contributor Licence Agreement.
+Pull requests are welcome on GitHub, at <https://github.com/fleetless/sdk>,
+after reading [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the checks and
+the Contributor Licence Agreement. Questions go to <hello@fleetless.dev>.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## 📜 Licence
 
-MIT — see [LICENSE](LICENSE). Maintained by
+MIT: see [LICENSE](LICENSE). Maintained by
 [Dehne Robotik GmbH](https://dehne-robotik.de).

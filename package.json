@@ -1,7 +1,7 @@
 {
   "name": "@fleetless/sdk",
   "version": "5.3.0",
-  "description": "The official TypeScript SDK for Fleetless client apps — a ROS 2 robot as a REST and realtime API, cameras, jobs, and the app's own user accounts, federated sign-in and MCP consent.",
+  "description": "The official TypeScript SDK for Fleetless client apps: a ROS 2 robot as a REST and realtime API, cameras, jobs, and the app's own user accounts, federated sign-in and MCP consent.",
   "license": "MIT",
   "author": {
     "name": "Dehne Robotik GmbH",
