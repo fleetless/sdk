@@ -4,6 +4,8 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ## [Unreleased]
 
+## [5.3.0] — 2026-11-29
+
 ### Added
 
 - **`CameraLiveSession.onEnded(handler)`: why a live session ended** (fleetless/fleetless#1126). The handler is called once with `{ reason, detail, refusal }` when the cloud ends this session; it returns the function that stops listening. `reason: 'start_refused'` means the robot refused to start the camera's live video (a weak link, a source that refuses the credentials or cannot be reached), so the `Room` would never get a track; `detail` is a sentence safe to show, `refusal` the class (`low_bandwidth`, `source_auth`, `source_unreachable`, `not_startable`, `unknown`). An ending that arrived before `onEnded` was called is delivered at once.
