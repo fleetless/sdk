@@ -40,7 +40,9 @@ Fleetless is in open beta: sign up at <https://console.fleetless.dev/signup>.
   console: records you list, search, write and follow live, under the same
   roles as everything else.
 - Sign your users in from screens that are entirely yours: registration,
-  verification, invitations, password reset, single sign-on and MCP consent. Fleetless renders no page for an app user.
+  verification, invitations, password reset, single sign-on and MCP consent.
+  Fleetless renders a page for an app user only behind a mailed link or an MCP
+  sign-in, and only while your app sets no URL of its own for it.
 - Branch on errors instead of parsing them: every refusal is a
   `FleetlessError` with a stable `code`.
 
