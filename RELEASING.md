@@ -59,10 +59,10 @@ than default quietly.
 
 - `pnpm run verify:live` — a `busy` refusal carrying the already-running job,
   `command_outcome_unknown` and its documented recovery, a `parameter_invalid`
-  naming the flat key, job-id-addressed cancel, and per-session camera
-  release. Needs `FLEETLESS_API_URL` (or `API`), `APP_IDENTIFIER`, `EMAIL`,
-  `PASSWORD`, `ROBOT_ID`, `ACTION_SLUG`, `SERVICE_SLUG`, `CAMERA_SLUG`, and
-  two optional identities:
+  naming the flat key, job-id-addressed cancel, per-session camera release,
+  the client auth API [6] and app collections [7]. Needs `FLEETLESS_API_URL`
+  (or `API`), `APP_IDENTIFIER`, `EMAIL`, `PASSWORD`, `ROBOT_ID`,
+  `ACTION_SLUG`, `SERVICE_SLUG`, `CAMERA_SLUG`, and two optional identities:
   - `SECOND_EMAIL` — a second, distinct **app user** with the same role.
     Without it the busy check only proves a second request is refused, not a
     different user's.
@@ -71,6 +71,15 @@ than default quietly.
     instead — the identity every other check in the file signs in as — and
     the script says so out loud. `infra/seed-dev.mjs --env` exports all
     three.
+
+  Check [7] needs a collections schema published for the app: the app
+  starter's `collections.yaml` (collection `logbook`). Without it [7a] fails,
+  saying there is no such collection, and [7b]–[7f] do not run. Seed with
+  `--collections` to publish it. Two more optional settings belong to [7]:
+  - `COLLECTION_SLUG` — the collection [7] writes to; default `logbook`.
+  - `DEV_TOKEN` and `APP_ID` — together, [7] deletes the records it wrote
+    through the developer route. Without them it names the records it left
+    behind, since no seeded app user may delete.
 
   Since 3.0.0 it also drives the client auth API as check [6]: `listProviders`
   without a session, `login`, `me` (kind, app, role, address), `logout`, the
@@ -92,7 +101,15 @@ them — was removed in 3.0.0 along with the script and its `package.json`
 entry.)
 
 `infra/seed-dev.mjs --env` in the umbrella repo exports most of those
-variables for a freshly seeded world.
+variables for a freshly seeded world, `DEV_TOKEN` and `APP_ID` included. For
+`verify:live`, seed with the app starter's schema, then build and run:
+
+```sh
+# in the umbrella repo
+eval "$(node infra/seed-dev.mjs --env --collections <app-starter>/collections.yaml)"
+# in sdk/, same shell
+pnpm build && pnpm run verify:live
+```
 
 ## Commits
 
