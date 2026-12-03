@@ -26,8 +26,8 @@ const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/
 
 export class UsageError extends Error {}
 
-function npmView(spec) {
-  return execFileSync('npm', ['view', spec, 'dist.integrity'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+function npmView(target) {
+  return execFileSync('npm', ['view', target, 'dist.integrity'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 }
 
 function reason(error) {
@@ -48,22 +48,22 @@ export async function npmIntegrity(pkg, version, {
 } = {}) {
   if (!PACKAGE.test(pkg)) throw new UsageError(`'${pkg}' is not an npm package name`)
   if (!VERSION.test(version)) throw new UsageError(`'${version}' is not a version`)
-  const spec = `${pkg}@${version}`
+  const target = `${pkg}@${version}`
   const tries = delays.length + 1
   for (let i = 0; ; i++) {
     let integrity = ''
     let why = 'an empty answer'
     try {
-      integrity = String(view(spec)).trim()
+      integrity = String(view(target)).trim()
     } catch (error) {
       why = reason(error)
     }
     if (integrity) return integrity
     if (i === delays.length) {
-      log(`npm-integrity: no dist.integrity for ${spec} after ${tries} tries (last: ${why})`)
+      log(`npm-integrity: no dist.integrity for ${target} after ${tries} tries (last: ${why})`)
       return ''
     }
-    log(`npm-integrity: no dist.integrity for ${spec} yet (${why}); try ${i + 2} of ${tries} in ${delays[i]} s`)
+    log(`npm-integrity: no dist.integrity for ${target} yet (${why}); try ${i + 2} of ${tries} in ${delays[i]} s`)
     await sleep(delays[i] * 1000)
   }
 }
