@@ -357,7 +357,12 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           set -euo pipefail
-          integrity="$(npm view "@fleetless/sdk@$VERSION" dist.integrity)"
+          # The registry can answer 404 for a version seconds after the
+          # publish, even once npm-wait saw it served (contracts 21.0.0 and
+          # 21.0.1 failed here): npm-integrity.mjs retries `npm view
+          # <pkg>@<version> dist.integrity` with backoff, 10 tries over a few
+          # minutes, and prints nothing if npm still has no answer.
+          integrity="$(node repo/.github/release/npm-integrity.mjs --package "@fleetless/sdk" --version "$VERSION")"
           if [ -z "$integrity" ]; then
             echo "FATAL: npm lists no dist.integrity for @fleetless/sdk@$VERSION; nothing to record." >&2
             exit 1
