@@ -71,6 +71,20 @@ test('an empty answer is a miss too: npm prints nothing for a version it does no
   assert.match(h.logged[0], /yet \(an empty answer\)/)
 })
 
+test('anything but exactly one sha512 integrity line is a miss, never dispatched', async () => {
+  const h = harness([
+    `npm warn config something\n${INTEGRITY}`,
+    `${INTEGRITY}\n${INTEGRITY}`,
+    'sha1-' + 'A'.repeat(27) + '=',
+    `${INTEGRITY} trailing`,
+    `\n${INTEGRITY}\n`,
+  ])
+  assert.equal(await npmIntegrity('@fleetless/contracts', '21.0.1', h.opts), INTEGRITY)
+  assert.equal(h.calls.length, 5)
+  assert.deepEqual(h.slept, [5000, 10000, 15000, 20000])
+  assert.ok(h.logged.every((line) => /yet \(an answer that is not one sha512 integrity line\)/.test(line)), h.logged.join('\n'))
+})
+
 test('after the last try it gives up with nothing, and the step\'s FATAL line speaks', async () => {
   const h = harness(Array(10).fill(E404))
   assert.equal(await npmIntegrity('@fleetless/contracts', '21.0.1', h.opts), '')
@@ -84,6 +98,10 @@ test('a name or version that is not one is refused before npm is asked', async (
   const h = harness([INTEGRITY])
   await assert.rejects(npmIntegrity('Fleetless Contracts', '21.0.1', h.opts), UsageError)
   await assert.rejects(npmIntegrity('@fleetless/contracts', 'latest', h.opts), UsageError)
+  // Never a range: npm would resolve one to whichever version it likes.
+  for (const range of ['^21.0.1', '~21.0.1', '21.x', '21', '21.0', '>=21.0.1', '21.0.1 || 21.0.2']) {
+    await assert.rejects(npmIntegrity('@fleetless/contracts', range, h.opts), UsageError, range)
+  }
   assert.deepEqual(h.calls, [])
 })
 
@@ -95,7 +113,9 @@ test('parseArgs takes --package and --version, both required', () => {
   assert.throws(() => parseArgs(['--tag', 'staging']), UsageError)
 })
 
-// The command line, against a fake `npm` first on PATH.
+// The command line, against a fake `npm` first on PATH. The fake npm a test
+// does not expect to be asked misses, and a miss would sit through the real
+// backoff: the timeout makes such a regression fail in seconds, not 195 s.
 function run(args, npmScript) {
   const dir = mkdtempSync(join(tmpdir(), 'npm-integrity-'))
   try {
@@ -105,6 +125,8 @@ function run(args, npmScript) {
     return spawnSync(process.execPath, [fileURLToPath(new URL('./npm-integrity.mjs', import.meta.url)), ...args], {
       encoding: 'utf8',
       env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}` },
+      timeout: 10_000,
+      killSignal: 'SIGKILL',
     })
   } finally {
     rmSync(dir, { recursive: true, force: true })
@@ -113,13 +135,16 @@ function run(args, npmScript) {
 
 test('the command prints what `npm view <pkg>@<version> dist.integrity` answers', () => {
   const r = run(['--package', '@fleetless/contracts', '--version', '21.0.1'],
-    `[ "$1 $2 $3" = "view @fleetless/contracts@21.0.1 dist.integrity" ] && echo "${INTEGRITY}"`)
+    `[ "$1 $2 $3" = "view @fleetless/contracts@21.0.1 dist.integrity" ] && echo "${INTEGRITY}" || { echo "npm error unexpected argv: $*" >&2; exit 1; }`)
+  assert.equal(r.signal, null, `killed after 10 s, so npm missed and the backoff ran: ${r.stderr}`)
   assert.equal(r.status, 0, r.stderr)
+  assert.equal(r.stderr, '', 'no miss: npm answered on the first try')
   assert.equal(r.stdout, `${INTEGRITY}\n`)
 })
 
 test('the command exits 2 on a usage error, and never asks npm', () => {
   const r = run(['--package', '@fleetless/contracts'], 'echo called >&2; exit 1')
+  assert.equal(r.signal, null, `killed after 10 s, so npm was asked: ${r.stderr}`)
   assert.equal(r.status, 2)
   assert.match(r.stderr, /^npm-integrity: usage:/)
   assert.doesNotMatch(r.stderr, /called/)

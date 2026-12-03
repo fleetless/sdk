@@ -23,6 +23,7 @@ export const DELAYS = [5, 10, 15, 20, 25, 30, 30, 30, 30]
 
 const PACKAGE = /^(@[a-z0-9-]+\/)?[a-z0-9._-]+$/
 const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/
+const INTEGRITY = /^sha512-[A-Za-z0-9+/]+={0,2}$/
 
 export class UsageError extends Error {}
 
@@ -37,8 +38,10 @@ function reason(error) {
 
 /**
  * Reads `npm view <pkg>@<version> dist.integrity` until it answers, waiting
- * DELAYS[i] seconds after the i-th miss. A miss is an npm error (the 404) or
- * an empty answer. Returns '' when the last try misses too.
+ * DELAYS[i] seconds after the i-th miss. A miss is an npm error (the 404),
+ * an empty answer, or anything but exactly one sha512 integrity line, so a
+ * stray line on stdout is never dispatched. Returns '' when the last try
+ * misses too.
  */
 export async function npmIntegrity(pkg, version, {
   view = npmView,
@@ -51,14 +54,15 @@ export async function npmIntegrity(pkg, version, {
   const target = `${pkg}@${version}`
   const tries = delays.length + 1
   for (let i = 0; ; i++) {
-    let integrity = ''
+    let answer = ''
     let why = 'an empty answer'
     try {
-      integrity = String(view(target)).trim()
+      answer = String(view(target)).trim()
+      if (answer) why = 'an answer that is not one sha512 integrity line'
     } catch (error) {
       why = reason(error)
     }
-    if (integrity) return integrity
+    if (INTEGRITY.test(answer)) return answer
     if (i === delays.length) {
       log(`npm-integrity: no dist.integrity for ${target} after ${tries} tries (last: ${why})`)
       return ''
