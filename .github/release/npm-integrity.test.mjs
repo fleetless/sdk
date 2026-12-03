@@ -19,14 +19,14 @@ const E404 = Object.assign(new Error('Command failed: npm view'), {
 })
 
 // A view that answers from a script, one entry per call: an Error is thrown,
-// a string is returned. Records the specs it was asked for and the sleeps.
+// a string is returned. Records each package@version asked for, and each wait.
 function harness(answers) {
   const calls = []
   const slept = []
   const logged = []
   const opts = {
-    view: (spec) => {
-      calls.push(spec)
+    view: (target) => {
+      calls.push(target)
       const next = answers[calls.length - 1]
       if (next instanceof Error) throw next
       return next
