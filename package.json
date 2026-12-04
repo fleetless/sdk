@@ -73,7 +73,7 @@
     "verify:commits": "node scripts/verify-commit-messages.mjs"
   },
   "dependencies": {
-    "zod": "^4.0.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@fleetless/contracts": "19.3.0",
