@@ -6,7 +6,7 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
-- **zod 4.6.7** (fleetless/fleetless#1386). Dependency update: the package requires zod `^4.6.7`. The error-detail schemas the SDK exports and its sign-in checks run on zod; they accept and refuse the same values as before.
+- **zod 4.6.7** (fleetless/fleetless#1386). Dependency update: the package requires zod `^4.6.7`. **Breaking:** four of the error-detail schemas the SDK exports are strict objects, `recordReferencedDetails`, `recordChangedDetails`, `referenceInvalidDetails` and `requiredMissingDetails`, and they now refuse an own `__proto__` key in their input (`unrecognized_keys`), where zod 4.4 dropped it. `JSON.parse` makes such a key out of `{"__proto__": …}`. Nothing else changes: the other error-detail schemas and the sign-in checks accept and refuse the same values as before.
 
 ## [5.3.0] — 2026-11-29
 
