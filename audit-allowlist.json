@@ -1,0 +1,4 @@
+{
+  "$comment": "What `pnpm audit --prod` may report and this repository accepts until review_by, with the reason: one entry per id and package, {\"id\", \"package\", \"reachable\", \"reason\", \"review_by\"}. Empty: nothing to accept.",
+  "advisories": []
+}
