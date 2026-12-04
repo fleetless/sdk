@@ -1,0 +1,204 @@
+{
+  "pending": {},
+  "files": {
+    "scripts/internal-markers.mjs": {
+      "lines": 695,
+      "codenames": 7
+    },
+    "scripts/verify-history.mjs": {
+      "codenames": 1
+    },
+    "scripts/verify-live.mjs": {
+      "lines": 1247
+    },
+    "scripts/verify-published-types.mjs": {
+      "lines": 645
+    },
+    "src/assets.ts": {
+      "lines": 861
+    },
+    "src/auth.ts": {
+      "lines": 1319
+    }
+  },
+  "functions": {
+    "scripts/internal-markers.mjs": {
+      "detectors": {
+        "lines": 336
+      }
+    },
+    "scripts/verify-live.mjs": {
+      "checkClientAuth": {
+        "lines": 81
+      },
+      "checkCollections": {
+        "lines": 93,
+        "complexity": 30
+      },
+      "checkOutcomeUnknown": {
+        "lines": 100
+      }
+    },
+    "src/assets.ts": {
+      "createAssetsApi": {
+        "lines": 289
+      },
+      "createAssetsApi > prepareUrdfScene": {
+        "lines": 185,
+        "complexity": 21
+      }
+    },
+    "src/auth.ts": {
+      "createServerKeyAuth": {
+        "lines": 131
+      },
+      "createSessionAuth": {
+        "lines": 310
+      }
+    },
+    "src/cameras.ts": {
+      "createCamerasApi": {
+        "lines": 99
+      }
+    },
+    "src/client.ts": {
+      "createClient": {
+        "lines": 122
+      }
+    },
+    "src/collection-subscriptions.ts": {
+      "createCollectionSubscriptions": {
+        "lines": 106
+      }
+    },
+    "src/commands.ts": {
+      "sendCommand": {
+        "lines": 106
+      },
+      "sendCommand > Promise()": {
+        "lines": 101
+      }
+    },
+    "src/http.ts": {
+      "HttpClient > #send": {
+        "complexity": 23
+      }
+    },
+    "src/live-sessions.ts": {
+      "createLiveSessionEndings": {
+        "lines": 82
+      }
+    },
+    "test/actions.test.ts": {
+      "describe(\"actions.cancel\")": {
+        "lines": 151
+      },
+      "describe(\"actions.invoke\")": {
+        "lines": 81
+      },
+      "describe(\"actions.subscribe\")": {
+        "lines": 111
+      }
+    },
+    "test/assets.test.ts": {
+      "describe(\"assets.createMeshLoader\")": {
+        "lines": 191
+      },
+      "describe(\"assets.prepareUrdfScene\")": {
+        "lines": 625
+      },
+      "describe(\"assets.syncStatus\")": {
+        "lines": 92
+      }
+    },
+    "test/auth.test.ts": {
+      "describe(\"auth (server key)\")": {
+        "lines": 152
+      },
+      "describe(\"auth — login, logout and the session\")": {
+        "lines": 105
+      },
+      "describe(\"auth — registration and verification (the 202 family)\")": {
+        "lines": 101
+      },
+      "describe(\"auth — the MCP interaction trio\")": {
+        "lines": 118
+      }
+    },
+    "test/cameras.test.ts": {
+      "describe(\"cameras.live\")": {
+        "lines": 126
+      }
+    },
+    "test/client.test.ts": {
+      "describe(\"createClient\")": {
+        "lines": 165
+      }
+    },
+    "test/collection-subscriptions.test.ts": {
+      "describe(\"collections.subscribe\")": {
+        "lines": 833
+      },
+      "describe(\"collections.subscribe\") > describe(\"onReady\")": {
+        "lines": 341
+      },
+      "describe(\"collections.subscribe\") > describe(\"onReady\") > describe(\"a reader that lists in it\")": {
+        "lines": 106
+      }
+    },
+    "test/collections.test.ts": {
+      "describe(\"collections.list\")": {
+        "lines": 85
+      }
+    },
+    "test/commands.test.ts": {
+      "describe(\"sendCommand\")": {
+        "lines": 225
+      }
+    },
+    "test/credential-source.test.ts": {
+      "describe(\"createClient({ credentials })\")": {
+        "lines": 107
+      }
+    },
+    "test/datapoints.test.ts": {
+      "describe(\"datapoints.history\")": {
+        "lines": 108
+      },
+      "describe(\"datapoints.subscribe\")": {
+        "lines": 219
+      }
+    },
+    "test/http.test.ts": {
+      "describe(\"HttpClient\")": {
+        "lines": 266
+      },
+      "describe(\"HttpClient.requestBinary\")": {
+        "lines": 103
+      },
+      "describe(\"pathSegment — traversal defence, asserted against a real server\")": {
+        "lines": 86
+      }
+    },
+    "test/license-headers.test.ts": {
+      "describe(\"SPDX headers\")": {
+        "lines": 85
+      }
+    },
+    "test/live-sessions.test.ts": {
+      "describe(\"CameraLiveSession.onEnded\")": {
+        "lines": 138
+      }
+    },
+    "test/realtime.test.ts": {
+      "describe(\"RealtimeChannel when the cloud could not check or ended the connection\")": {
+        "lines": 140
+      }
+    },
+    "test/services.test.ts": {
+      "describe(\"services.call\")": {
+        "lines": 343
+      }
+    }
+  }
+}

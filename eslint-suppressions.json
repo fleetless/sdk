@@ -1,0 +1,245 @@
+{
+  "scripts/internal-markers.mjs": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/verify-live.mjs": {
+    "@typescript-eslint/max-params": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "scripts/verify-published-types.mjs": {
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/assets.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/auth.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/cameras.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/client.ts": {
+    "@typescript-eslint/consistent-type-imports": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/collection-subscriptions.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/commands.ts": {
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/datapoints.ts": {
+    "@typescript-eslint/consistent-type-imports": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/http.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/job-subscriptions.ts": {
+    "@typescript-eslint/consistent-type-imports": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/live-sessions.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/realtime.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/slug-subscriptions.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "test/actions.test.ts": {
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "test/assets.test.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 43
+    }
+  },
+  "test/auth.test.ts": {
+    "max-lines-per-function": {
+      "count": 4
+    }
+  },
+  "test/cameras.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "test/client.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "test/collection-subscriptions.test.ts": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "test/collections.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "test/commands.test.ts": {
+    "@typescript-eslint/consistent-type-imports": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "test/credential-source.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "test/datapoints.test.ts": {
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 25
+    }
+  },
+  "test/http.test.ts": {
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "test/jobs.test.ts": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "test/license-headers.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "test/live-sessions.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "test/publishers.test.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "test/realtime.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "test/robots.test.ts": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "test/services.test.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  }
+}
