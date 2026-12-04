@@ -4,6 +4,10 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ## [Unreleased]
 
+### Changed
+
+- **zod 4.6.7** (fleetless/fleetless#1386). Dependency update: the package requires zod `^4.6.7`. The error-detail schemas the SDK exports and its sign-in checks run on zod; they accept and refuse the same values as before.
+
 ## [5.3.0] — 2026-11-29
 
 ### Added
