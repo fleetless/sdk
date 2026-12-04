@@ -126,6 +126,10 @@ jobs:
           CI_COMMIT_BEFORE_SHA: ${{ github.event.before }}
           CI_COMMIT_SHA: ${{ inputs.ref || github.sha }}
       - run: pnpm typecheck
+      # The coding guidelines' ESLint rules, then the ceiling (scripts/ceiling.mjs).
+      # Today's violations are baselined; a new one, or growth of a baselined
+      # file or function, fails here.
+      - run: pnpm lint
       - run: pnpm test
       # The release logic's own tests, the shared list every copy must pass.
       - run: node --test '.github/release/*.test.mjs'
