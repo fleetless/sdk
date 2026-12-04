@@ -18,8 +18,9 @@
  * an edit above it does not re-key it and a move can re-key it by hand.
  *
  * `ceiling.json` holds `pending`, a list of files whose decomposition is
- * planned: their growth is printed and does not fail, because the work that
- * has to land before the split has nowhere else to go. The split takes the
+ * planned: their growth in size is printed and does not fail, because the
+ * work that has to land before the split has nowhere else to go. Codenames
+ * fail there too: nothing forces a label into a file. The split takes the
  * file off the list. An optional `codenames` list adds names to the labels
  * counted.
  *
@@ -328,8 +329,11 @@ function compare(current, baseline) {
   const printed = []
   const report = (path, lines) =>
     (pending.has(path) ? printed : failures).push(...lines.map((line) => `${path}: ${line}`))
-  for (const [path, now] of Object.entries(current.files)) {
-    report(path, growth(now, baseline.files?.[path] ?? {}, ''))
+  for (const [path, { codenames, ...size }] of Object.entries(current.files)) {
+    const was = baseline.files?.[path] ?? {}
+    report(path, growth(size, was, ''))
+    // The pending list excuses size only.
+    failures.push(...growth({ codenames }, was, '').map((line) => `${path}: ${line}`))
   }
   for (const [path, fns] of Object.entries(current.functions)) {
     for (const [name, now] of Object.entries(fns)) {
