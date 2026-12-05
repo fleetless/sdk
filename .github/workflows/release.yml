@@ -64,11 +64,11 @@ jobs:
       tagged: ${{ steps.version.outputs.tagged }}
       continue: ${{ steps.version.outputs.continue }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event_name == 'pull_request' && 'main' || github.sha }}
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -138,18 +138,18 @@ jobs:
       TAGGED: ${{ needs.prepare.outputs.tagged }}
       PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event_name == 'pull_request' && 'main' || github.sha }}
           fetch-depth: 0
           # See app-starter's release.yml: a persisted credential would push
           # the branch as github-actions[bot], and no check would ever run.
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
           package-manager-cache: false
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
         with:
           app-id: ${{ secrets.FLEETLESS_APP_ID }}
@@ -268,14 +268,14 @@ jobs:
       PRERELEASE: ${{ inputs.prerelease }}
     steps:
       # The repository for release.mjs only: nothing is built here.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ inputs.prerelease && github.sha || needs.release-commit.outputs.commit }}
           path: repo
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: release-artifacts
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '22'
           # Nothing to cache: the checkout above is for release.mjs only,
@@ -295,7 +295,7 @@ jobs:
           npm install -g npm@^11.21.0
           node -v
           npm -v
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
         if: ${{ !inputs.prerelease }}
         with:

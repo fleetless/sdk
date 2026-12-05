@@ -41,7 +41,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ inputs.ref || github.sha }}
           # The whole history, not the action's default of one commit.
@@ -52,7 +52,7 @@ jobs:
           # to the tip alone: one commit read, exit 0, green. A guard that
           # quietly narrows what it looked at is worse than one that breaks.
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '22'
           # v5 caches for the package manager named in package.json by
@@ -144,7 +144,7 @@ jobs:
       # How the tarball reaches publish: that job downloads this artifact.
       # It also checks the repository out, but only for release.mjs —
       # nothing there is rebuilt from it.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-artifacts
           # Fail here, where the pack did. Warning instead would send an empty
