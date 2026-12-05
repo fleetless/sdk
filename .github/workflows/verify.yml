@@ -133,6 +133,20 @@ jobs:
       - run: pnpm test
       # The release logic's own tests, the shared list every copy must pass.
       - run: node --test '.github/release/*.test.mjs'
+      # The scan gates (fleetless/fleetless#1419), from the copy every
+      # repository carries in .github/release/scanning.mjs, whose tests the
+      # step above ran: every action pinned by commit, `pnpm audit --prod`
+      # against audit-allowlist.json, and no secret in the commits this run
+      # brings (redacted: this log is public).
+      - run: node .github/release/scanning.mjs pins
+      - run: node .github/release/scanning.mjs audit --public
+      - name: leaks in this run's commits
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || inputs.ref || github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: node .github/release/scanning.mjs leaks
       - run: pnpm build
       - run: pnpm run test:pack
       # The bytes a release publishes, packed here and never again. `npm pack`
