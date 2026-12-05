@@ -142,9 +142,12 @@ jobs:
       - run: node .github/release/scanning.mjs audit --public
       - name: leaks in this run's commits
         env:
-          EVENT: ${{ github.event_name }}
+          # A release's call reads the commit it publishes (inputs.ref), not
+          # the release pull request's deleted head: the continuation runs on
+          # that pull request's `closed` event.
+          EVENT: ${{ inputs.ref && 'workflow_call' || github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || inputs.ref || github.sha }}
+          HEAD_SHA: ${{ inputs.ref || github.event.pull_request.head.sha || github.sha }}
           BEFORE_SHA: ${{ github.event.before }}
         run: node .github/release/scanning.mjs leaks
       - run: pnpm build
