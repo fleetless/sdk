@@ -6,6 +6,16 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
+- Built against `@fleetless/contracts` 22.4.0-next.8 (fleetless/fleetless#1487). **Breaking for TypeScript:** `job.result_omitted` has a second reason, `not_kept`, and the `Job` and `JobRun` types carry it as a union on `reason`. A bridge that restarted after a goal ended, and then found the action server no longer had the goal or could not ask it, reports the end it saw with `result: null` and `result_omitted: { reason: 'not_kept' }`, with no `bytes` or `limit_bytes`. Code that reads the sizes without checking `reason` stops compiling (`TS2339: Property 'bytes' does not exist on type '{ reason: "not_kept"; }'`); check `reason` first:
+
+  ```ts
+  if (job.result_omitted?.reason === 'too_large') {
+    console.log(job.result_omitted.bytes, job.result_omitted.limit_bytes)
+  }
+  ```
+
+  At runtime nothing changes: the SDK does not validate jobs, so an older SDK passes `not_kept` through as it arrives.
+- `FleetlessErrorCode` suggests the codes contracts 22.4 knows: `invalid_cursor`, `deploy_token_limit_reached`, `deploy_token_name_taken`, `payload_too_large`, `cloud_unreachable`, `legal_acceptance_required` and `robots_above_plan_max` are new, and `billing_documents_unavailable` is gone. Any other string still type-checks, so no code breaks; only the editor's suggestions change.
 - **zod 4.6.7** (fleetless/fleetless#1386). Dependency update: the package requires zod `^4.6.7`. **Breaking:** four of the error-detail schemas the SDK exports are strict objects, `recordReferencedDetails`, `recordChangedDetails`, `referenceInvalidDetails` and `requiredMissingDetails`, and they now refuse an own `__proto__` key in their input (`unrecognized_keys`), where zod 4.4 dropped it. `JSON.parse` makes such a key out of `{"__proto__": …}`. Nothing else changes: the other error-detail schemas and the sign-in checks accept and refuse the same values as before.
 
 ## [5.3.0] — 2026-11-29

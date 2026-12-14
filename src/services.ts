@@ -21,7 +21,9 @@ export interface ServicesApi {
    * **A response over 1.5 MiB as JSON resolves as `null`.** The robot sends
    * no larger frame, so the call still succeeds and its job carries
    * `result_omitted` (`reason: 'too_large'`, the response's `bytes`) beside a
-   * `null` result; the REST answer carries the same field. Expose a smaller
+   * `null` result; the REST answer carries the same field. (The other
+   * reason, `not_kept`, is a goal's after a bridge restart; a service has
+   * none.) Expose a smaller
    * response if the value matters.
    *
    * `options.patienceMs` bounds the **whole wait** for a service call —

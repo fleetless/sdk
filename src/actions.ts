@@ -88,7 +88,10 @@ export interface ActionsApi {
    * unchanged — `succeeded` stays `succeeded` — `result: null` and
    * `job.result_omitted` (`reason: 'too_large'`, the result's `bytes`, the
    * robot's `limit_bytes`). The robot keeps nothing it did not send; there is
-   * no later way to fetch it. Feedback too large to send arrives as `null`. State is observed **by slug**, not by job id — this
+   * no later way to fetch it. A bridge that restarted after the goal ended,
+   * and found the action server no longer had it, reports the end it saw
+   * with `result: null` and `job.result_omitted` `reason: 'not_kept'`, without
+   * sizes. Feedback too large to send arrives as `null`. State is observed **by slug**, not by job id — this
    * is what makes late delivery after a reconnect and a second observer
    * watching the same job both work without special-casing either. Naming a
    * job to `cancel` does not change this: a slug is still a *place a job may
