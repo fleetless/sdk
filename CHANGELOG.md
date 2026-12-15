@@ -6,7 +6,7 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
-- Built against `@fleetless/contracts` 22.4.0-next.8 (fleetless/fleetless#1487). **Breaking for TypeScript:** `job.result_omitted` has a second reason, `not_kept`, and the `Job` and `JobRun` types carry it as a union on `reason`. A bridge that restarted after a goal ended, and then found the action server no longer had the goal or could not ask it, reports the end it saw with `result: null` and `result_omitted: { reason: 'not_kept' }`, with no `bytes` or `limit_bytes`. Code that reads the sizes without checking `reason` stops compiling (`TS2339: Property 'bytes' does not exist on type '{ reason: "not_kept"; }'`); check `reason` first:
+- Built against `@fleetless/contracts` 22.4.0 (fleetless/fleetless#1487). **Breaking for TypeScript:** `job.result_omitted` has a second reason, `not_kept`, and the `Job` and `JobRun` types carry it as a union on `reason`. A bridge that restarted after a goal ended, and then found the action server no longer had the goal or could not ask it, reports the end it saw with `result: null` and `result_omitted: { reason: 'not_kept' }`, with no `bytes` or `limit_bytes`. Code that reads the sizes without checking `reason` stops compiling (`TS2339: Property 'bytes' does not exist on type '{ reason: "not_kept"; }'`); check `reason` first:
 
   ```ts
   if (job.result_omitted?.reason === 'too_large') {
