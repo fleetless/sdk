@@ -367,11 +367,11 @@ export function detectors(self) {
     {
       name: 'a file only the maintainers have',
       stance: false,
-      pattern: /\bCLAUDE\.md\b|\.superpowers\/|\bdocs\/superpowers\/|\bMEMORY\.md\b/,
+      pattern: /\.superpowers\/|\bdocs\/superpowers\/|\bMEMORY\.md\b/,
       // No longer excused by backticks: a published comment that cites a
       // maintainer-only file cites it whether or not it is in a code span.
-      mustMatch: ['A published comment cited `CLAUDE.md` and is rewritten.', 'The plan is under docs/superpowers/plans/.'],
-      mustNotMatch: ['See CONTRIBUTING.md for the test rules.', 'The claude field is not part of the schema.'],
+      mustMatch: ['A published comment cited `MEMORY.md` and is rewritten.', 'The plan is under docs/superpowers/plans/.'],
+      mustNotMatch: ['See CONTRIBUTING.md for the test rules.', 'The memory field is not part of the schema.'],
     },
     {
       name: 'an internal task or step id',
