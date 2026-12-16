@@ -89,6 +89,8 @@ which line.
 <https://github.com/fleetless/sdk>. Questions go to <hello@fleetless.dev>.
 Raise anything that changes an existing method signature or what a method
 sends *before* you write it, so we can tell you what else has to move with it.
+Maintainers answer issues, discussions, pull requests and mail, each from
+their own account.
 
 CI runs on GitHub Actions, in this repository
 (`.github/workflows/verify.yml`): the suite, on every pull request and every
