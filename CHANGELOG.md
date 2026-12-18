@@ -4,6 +4,11 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ## [Unreleased]
 
+### Changed
+
+- Built against `@fleetless/contracts` 24.4.0. `FleetlessErrorCode` suggests ten more codes, the ones a self-hosted installation answers: `passkey_required`, `proof_required`, `last_admin`, `passkey_assertion_required`, `passkey_reset_required`, `license_refused`, `setup_required`, `setup_expired`, `mail_not_configured` and `telemetry_day_out_of_range`. None is gone, and any other string still type-checks, so no code breaks.
+- The built package is about half its size: `dist/index.js` went from 1,066 kB to 536 kB, `dist/index.cjs` from 1,095 kB to 554 kB. Contracts 24.4.0 says it has no side effects, so the bundler leaves out the parts the SDK does not use, the contracts' billing fixtures among them. No export changes with it.
+
 ## [6.0.0] — 2026-12-15
 
 ### Changed
