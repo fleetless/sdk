@@ -232,7 +232,7 @@ export function createCamerasApi(http: HttpClient, endings?: LiveSessionEndings)
     },
 
     async live(robotId, slug) {
-      // The channel first (fleetless/fleetless#1126): a start the robot
+      // The channel first: a start the robot
       // refuses ends the session within one round trip to the robot, and a
       // `live_session` frame sent before this client's socket authenticated
       // is lost. Bounded and never rejecting, so a channel that cannot come

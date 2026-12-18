@@ -37,8 +37,8 @@ export const LIVE_CHANNEL_READY_TIMEOUT_MS = 5_000
 const ENDINGS_KEPT = 64
 
 /**
- * The client's one listener on `live_session` frames
- * (fleetless/fleetless#1126). A start the robot refuses is answered in
+ * The client's one listener on `live_session` frames.
+ * A start the robot refuses is answered in
  * milliseconds, so its ending can arrive before `live()` has even returned
  * the session; the last few endings are kept by session id, and `onEnded`
  * delivers a kept one at once.

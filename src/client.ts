@@ -222,7 +222,7 @@ export function createClient(options: FleetlessClientOptions): FleetlessClient {
   const services = createServicesApi(commandTransport, jobSubscriptions)
   const publishers = createPublishersApi(commandTransport)
   // REST, plus the channel's `live_session` frames for `onEnded`
-  // (fleetless/fleetless#1126; see cameras.ts and live-sessions.ts).
+  // (see cameras.ts and live-sessions.ts).
   const cameras = createCamerasApi(http, createLiveSessionEndings(channel))
   // REST-only too: a robot-wide job read, not addressed by slug (see jobs.ts).
   const jobs = createJobsApi(http)
