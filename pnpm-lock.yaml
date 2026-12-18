@@ -13,8 +13,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@fleetless/contracts':
-        specifier: 22.4.0
-        version: 22.4.0
+        specifier: 24.4.0-next.1
+        version: 24.4.0-next.1
       '@types/node':
         specifier: ^22.20.1
         version: 22.20.1
@@ -390,8 +390,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fleetless/contracts@22.4.0':
-    resolution: {integrity: sha512-XA6hIMtmFuYrAs592vWG+oxXijPRORulQkbDoBam/+CijLYLtg/HhErwwn0qTrDde/IFZq3nfr9iSKB9p7Gdmg==}
+  '@fleetless/contracts@24.4.0-next.1':
+    resolution: {integrity: sha512-bBfBGjemDyUZBjeBF/4I1Ul14KTn5qvstoN/CxYbeWCmsOeZe5/roUdOEAuxySQohn+tYz178H1Mi8eYJnXrkw==}
     engines: {node: '>=20'}
 
   '@gerrit0/mini-shiki@3.23.0':
@@ -1575,7 +1575,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fleetless/contracts@22.4.0':
+  '@fleetless/contracts@24.4.0-next.1':
     dependencies:
       zod: 4.6.7
 
