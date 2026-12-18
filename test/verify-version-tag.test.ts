@@ -9,8 +9,8 @@ import { afterEach, describe, expect, it } from 'vitest'
  * `scripts/verify-version-tag.mjs` decides the dist-tag a release is
  * published under, and `publish` hands its answer straight to
  * `npm publish --tag`. A final release goes out under `staging`, never
- * `latest`: `latest` moves only when the release is promoted to production
- * (fleetless/fleetless promote.yml). Nothing but this file would notice the
+ * `latest`: `latest` moves only when the release is promoted to production.
+ * Nothing but this file would notice the
  * script answering `latest` again.
  */
 

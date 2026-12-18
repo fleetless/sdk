@@ -23,8 +23,8 @@ on:
         type: string
         required: true
 
-# A new push to a pull request cancels the run of the push before it
-# (fleetless/fleetless#296). Only `pull_request` runs of the same pull
+# A new push to a pull request cancels the run of the push before it.
+# Only `pull_request` runs of the same pull
 # request share a group; every other run (a push to `main`, a manual run,
 # the release's `workflow_call`) gets a group of its own, `run_id`, and is
 # never cancelled. A called workflow's concurrency is evaluated with the
@@ -133,7 +133,7 @@ jobs:
       - run: pnpm test
       # The release logic's own tests, the shared list every copy must pass.
       - run: node --test '.github/release/*.test.mjs'
-      # The scan gates (fleetless/fleetless#1419), from the copy every
+      # The scan gates, from the copy every
       # repository carries in .github/release/scanning.mjs, whose tests the
       # step above ran: every action pinned by commit, `pnpm audit --prod`
       # against audit-allowlist.json, and no secret in the commits this run

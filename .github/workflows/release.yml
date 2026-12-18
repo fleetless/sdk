@@ -1,5 +1,5 @@
 # Release: this repository's `main`, as the next version, on npm (the
-# per-repository release design of 2026-09-23, in fleetless/fleetless). The
+# per-repository release design of 2026-09-23). The
 # file name is part of npm's trusted-publishing binding: rename it and
 # publishing stops until npm is told.
 #

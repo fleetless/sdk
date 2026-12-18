@@ -14,7 +14,7 @@
  * **A final release goes out under `staging`, never `latest`.** `latest` is
  * what `npm i @fleetless/sdk` installs, and it now names what runs in
  * production: it moves when the staging generation that carries the release
- * is promoted, in fleetless/fleetless's promote.yml. A release never touches
+ * is promoted to production. A release never touches
  * `latest`, so there is nothing here to ask the registry about any more.
  *
  * Exit codes are distinct on purpose: 2 means "nothing to check" (no

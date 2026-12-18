@@ -288,7 +288,7 @@ describe('auth.oidcErrorFromCallback', () => {
 
   // Named, not only covered by the loop above: the loop proves the mapping
   // for whatever contracts this SDK pins, this proves the pin carries the
-  // plan-limit refusal (fleetless/fleetless#137).
+  // plan-limit refusal.
   it('maps plan_limit onto a FleetlessError carrying plan_limit', async () => {
     const local = await start(always(200, {}))
 

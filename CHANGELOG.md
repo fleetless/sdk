@@ -13,7 +13,7 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
-- Built against `@fleetless/contracts` 22.4.0 (fleetless/fleetless#1487). **Breaking for TypeScript:** `job.result_omitted` has a second reason, `not_kept`, and the `Job` and `JobRun` types carry it as a union on `reason`. A bridge that restarted after a goal ended, and then found the action server no longer had the goal or could not ask it, reports the end it saw with `result: null` and `result_omitted: { reason: 'not_kept' }`, with no `bytes` or `limit_bytes`. Code that reads the sizes without checking `reason` stops compiling (`TS2339: Property 'bytes' does not exist on type '{ reason: "not_kept"; }'`); check `reason` first:
+- Built against `@fleetless/contracts` 22.4.0. **Breaking for TypeScript:** `job.result_omitted` has a second reason, `not_kept`, and the `Job` and `JobRun` types carry it as a union on `reason`. A bridge that restarted after a goal ended, and then found the action server no longer had the goal or could not ask it, reports the end it saw with `result: null` and `result_omitted: { reason: 'not_kept' }`, with no `bytes` or `limit_bytes`. Code that reads the sizes without checking `reason` stops compiling (`TS2339: Property 'bytes' does not exist on type '{ reason: "not_kept"; }'`); check `reason` first:
 
   ```ts
   if (job.result_omitted?.reason === 'too_large') {
@@ -23,13 +23,13 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
   At runtime nothing changes: the SDK does not validate jobs, so an older SDK passes `not_kept` through as it arrives.
 - `FleetlessErrorCode` suggests the codes contracts 22.4 knows: `invalid_cursor`, `deploy_token_limit_reached`, `deploy_token_name_taken`, `payload_too_large`, `cloud_unreachable`, `legal_acceptance_required` and `robots_above_plan_max` are new, and `billing_documents_unavailable` is gone. Any other string still type-checks, so no code breaks; only the editor's suggestions change.
-- **zod 4.6.7** (fleetless/fleetless#1386). Dependency update: the package requires zod `^4.6.7`. **Breaking:** four of the error-detail schemas the SDK exports are strict objects, `recordReferencedDetails`, `recordChangedDetails`, `referenceInvalidDetails` and `requiredMissingDetails`, and they now refuse an own `__proto__` key in their input (`unrecognized_keys`), where zod 4.4 dropped it. `JSON.parse` makes such a key out of `{"__proto__": …}`. Nothing else changes: the other error-detail schemas and the sign-in checks accept and refuse the same values as before.
+- **zod 4.6.7**. Dependency update: the package requires zod `^4.6.7`. **Breaking:** four of the error-detail schemas the SDK exports are strict objects, `recordReferencedDetails`, `recordChangedDetails`, `referenceInvalidDetails` and `requiredMissingDetails`, and they now refuse an own `__proto__` key in their input (`unrecognized_keys`), where zod 4.4 dropped it. `JSON.parse` makes such a key out of `{"__proto__": …}`. Nothing else changes: the other error-detail schemas and the sign-in checks accept and refuse the same values as before.
 
 ## [5.3.0] — 2026-11-29
 
 ### Added
 
-- **`CameraLiveSession.onEnded(handler)`: why a live session ended** (fleetless/fleetless#1126). The handler is called once with `{ reason, detail, refusal }` when the cloud ends this session; it returns the function that stops listening. `reason: 'start_refused'` means the robot refused to start the camera's live video (a weak link, a source that refuses the credentials or cannot be reached), so the `Room` would never get a track; `detail` is a sentence safe to show, `refusal` the class (`low_bandwidth`, `source_auth`, `source_unreachable`, `not_startable`, `unknown`). An ending that arrived before `onEnded` was called is delivered at once.
+- **`CameraLiveSession.onEnded(handler)`: why a live session ended**. The handler is called once with `{ reason, detail, refusal }` when the cloud ends this session; it returns the function that stops listening. `reason: 'start_refused'` means the robot refused to start the camera's live video (a weak link, a source that refuses the credentials or cannot be reached), so the `Room` would never get a track; `detail` is a sentence safe to show, `refusal` the class (`low_bandwidth`, `source_auth`, `source_unreachable`, `not_startable`, `unknown`). An ending that arrived before `onEnded` was called is delivered at once.
   - `cameras.live()` now opens the client's realtime channel and waits for it (at most 5 s) before it takes the hold, so an ending that comes at once is not missed. If the channel cannot come up, `live()` still returns the session and `onEnded` stays silent. The open channel counts as one of the org's realtime connections and keeps a Node process alive: a script that calls `live()` ends with `client.close()`.
   - New exports: the type `CameraLiveEnded`, the types `LiveSessionEndReason`, `LiveStartRefusal` and `CameraOfflineDetails`, and the runtime `cameraOfflineDetails` and `LIVE_START_REFUSALS`: a `409 camera_offline` from `live()` carries `details.refusal`, and its message is the cloud's sentence, never the robot's words.
 
@@ -41,13 +41,13 @@ All notable changes to `@fleetless/sdk`. The format follows Keep a Changelog; th
 
 ### Changed
 
-- Built against `@fleetless/contracts` 18.2.0. A job's result can now be omitted: the robot sends no frame over 1.5 MiB, so a larger result arrives as `result: null` with `job.result_omitted` (`reason: 'too_large'`, `bytes`, `limit_bytes`), and the job keeps its state (fleetless/fleetless#1222). `services.call` resolves such a response as `null`. The `Job` and `JobRun` types carry the field; no new API.
+- Built against `@fleetless/contracts` 18.2.0. A job's result can now be omitted: the robot sends no frame over 1.5 MiB, so a larger result arrives as `result: null` with `job.result_omitted` (`reason: 'too_large'`, `bytes`, `limit_bytes`), and the job keeps its state. `services.call` resolves such a response as `null`. The `Job` and `JobRun` types carry the field; no new API.
 
 ## [5.2.0] — 2026-11-26
 
 ### Added
 
-- **MCP clients by Client ID Metadata Document** (fleetless/fleetless#1218). `ClientMcpInteraction`, what `auth.mcpInteraction()` resolves, carries `client_id_host` (the domain the client's metadata document was fetched from, `null` for a self-registered client), `redirect_uri_host` and `redirect_uri_loopback`: a consent screen shows the domain and where the answer goes beside the unverified name, and warns when the answer goes to the person's own computer. `McpConsentGrant`, what `auth.listMcpGrants()` resolves, carries `client_id_host`. A grant's `client_id` may be the document's HTTPS URL; `auth.revokeMcpGrant()` encodes it as one path segment, as it encodes every id.
+- **MCP clients by Client ID Metadata Document**. `ClientMcpInteraction`, what `auth.mcpInteraction()` resolves, carries `client_id_host` (the domain the client's metadata document was fetched from, `null` for a self-registered client), `redirect_uri_host` and `redirect_uri_loopback`: a consent screen shows the domain and where the answer goes beside the unverified name, and warns when the answer goes to the person's own computer. `McpConsentGrant`, what `auth.listMcpGrants()` resolves, carries `client_id_host`. A grant's `client_id` may be the document's HTTPS URL; `auth.revokeMcpGrant()` encodes it as one path segment, as it encodes every id.
 
 ### Changed
 

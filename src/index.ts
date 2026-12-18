@@ -197,7 +197,7 @@ export type {
 } from '@fleetless/contracts'
 
 // Why a live camera session ended, and the `details` of a `409
-// camera_offline` from `cameras.live()` (fleetless/fleetless#1126): the robot
+// camera_offline` from `cameras.live()`: the robot
 // refused the current attempt to start. Runtime schemas like the ones above,
 // so a caller parses `cameraOfflineDetails.parse(error.details).refusal`.
 export { cameraOfflineDetails, LIVE_START_REFUSALS } from '@fleetless/contracts'
